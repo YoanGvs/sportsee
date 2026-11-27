@@ -1,3 +1,5 @@
+import { LogoIcon } from "./LogoIcon";
+
 // Pied de page commun aux pages privées
 export function Footer() {
   return (
@@ -5,9 +7,11 @@ export function Footer() {
       <p>
         ©Sportsee <span className="ml-2">Tous droits réservés</span>
       </p>
-      <nav className="flex gap-4">
+      <nav className="flex items-center gap-4">
         <a href="#">Conditions générales</a>
         <a href="#">Contact</a>
+        {/* Rappel de la marque en fin de page, comme sur la maquette */}
+        <LogoIcon />
       </nav>
     </footer>
   );
