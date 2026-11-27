@@ -16,12 +16,12 @@ export default function Dashboard() {
   if (error || !user) return <p className="py-16 text-accent">{error}</p>;
 
   return (
-    <main className="mx-auto max-w-[1052px] space-y-24 py-16">
+    <main className="mx-auto max-w-[1052px] space-y-12 py-10 lg:space-y-24 lg:py-16">
       <ProfileCard user={user} />
 
       <section>
         <h2 className="text-[22px] font-medium">Vos dernières performances</h2>
-        <div className="mt-8 grid grid-cols-[445fr_583fr] gap-6">
+        <div className="mt-8 grid gap-6 lg:grid-cols-[445fr_583fr]">
           {activity.length > 0 && <KmChart sessions={activity} />}
           {activity.length > 0 && <BpmChart sessions={activity} />}
         </div>

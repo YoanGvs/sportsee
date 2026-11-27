@@ -30,7 +30,7 @@ export default function Profil() {
   const rest = Math.max(0, days - activity.length);
 
   return (
-    <main className="grid grid-cols-[508fr_575fr] items-start gap-14 py-16">
+    <main className="grid items-start gap-8 py-10 lg:grid-cols-[508fr_575fr] lg:gap-14 lg:py-16">
       <div className="space-y-4">
         <section className={`${CARD} flex items-center gap-6 px-8 py-6`}>
           <img src={user.picture} alt={`Photo de ${user.firstName}`} className="h-[117px] w-[104px] rounded-lg object-cover" />
@@ -56,7 +56,7 @@ export default function Profil() {
         <h2 className="text-[22px] font-medium">Vos statistiques</h2>
         <p className="mt-2 text-sm text-muted">depuis le {since}</p>
 
-        <div className="mt-8 grid grid-cols-2 gap-5">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
           <StatCard title="Temps total couru" value={`${user.totalHours}h`} unit={`${user.totalMinutes}min`} />
           <StatCard title="Calories brûlées" value={calories} unit="cal" />
           <StatCard title="Distance totale parcourue" value={user.totalDistance} unit="km" />

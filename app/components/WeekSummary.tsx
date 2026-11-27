@@ -23,7 +23,7 @@ export function WeekSummary({ sessions }: { sessions: Session[] }) {
     <div>
       <p className="mt-2 text-sm text-muted">{range}</p>
 
-      <div className="mt-8 grid grid-cols-[445fr_583fr] gap-6">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[445fr_583fr]">
         <article className="rounded-2xl bg-white p-8 shadow-[0_4px_84px_-40px_#9da7fb66]">
           <p className="text-[22px] font-medium text-brand">
             x{done} <span className="text-sm font-normal text-brand-light">sur objectif de {GOAL}</span>

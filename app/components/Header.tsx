@@ -12,9 +12,9 @@ export function Header() {
   const { logout } = useAuth();
 
   return (
-    <header className="flex items-center justify-between py-8">
+    <header className="flex flex-col items-start gap-4 py-6 lg:flex-row lg:items-center lg:justify-between lg:py-8">
       <Logo />
-      <nav className="flex items-center gap-8 rounded-full bg-white px-10 py-4 text-sm">
+      <nav className="flex items-center gap-4 rounded-full bg-white px-6 py-4 text-sm lg:gap-8 lg:px-10">
         <NavLink to="/dashboard" className={linkClass}>
           Dashboard
         </NavLink>

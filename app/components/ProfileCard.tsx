@@ -10,8 +10,8 @@ export function ProfileCard({ user }: { user: UserInfo }) {
   });
 
   return (
-    <section className="flex items-center justify-between rounded-2xl bg-white px-12 py-8 shadow-[0_4px_84px_-40px_#9da7fb66]">
-      <div className="flex items-center gap-9">
+    <section className="flex flex-col gap-6 rounded-2xl bg-white px-6 py-6 shadow-[0_4px_84px_-40px_#9da7fb66] lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-8">
+      <div className="flex items-center gap-6 lg:gap-9">
         <img
           src={user.picture}
           alt={`Photo de ${user.firstName}`}
@@ -25,7 +25,7 @@ export function ProfileCard({ user }: { user: UserInfo }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-5">
+      <div className="flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:gap-5">
         <span className="text-sm text-muted">Distance totale parcourue</span>
         <span className="rounded-lg bg-brand px-10 py-6 text-2xl font-semibold text-white">
           {user.totalDistance} km

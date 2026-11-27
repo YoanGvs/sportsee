@@ -37,8 +37,8 @@ export function KmChart({ sessions }: { sessions: Session[] }) {
   const period = `${shortDate(weeks[0])} - ${shortDate(addDays(lastWeek, 6))}`;
 
   return (
-    <article className="rounded-2xl bg-white p-8 shadow-[0_4px_84px_-40px_#9da7fb66]">
-      <div className="flex items-start justify-between">
+    <article className="rounded-2xl bg-white p-6 lg:p-8 shadow-[0_4px_84px_-40px_#9da7fb66]">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="text-[22px] font-medium text-brand">{average}km en moyenne</h3>
           <p className="mt-2 text-xs text-muted">Total des kilomètres 4 dernières semaines</p>
