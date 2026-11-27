@@ -11,6 +11,15 @@
   --color-accent-light: #fcc1b6;
   --color-surface: #f2f3ff;
   --color-muted: #707070;
+
+  /* Logo : les barres du haut descendent de --dy puis remontent, en boucle */
+  --animate-equalizer: equalizer 1.5s ease-in-out infinite alternate;
+
+  @keyframes equalizer {
+    to {
+      transform: translateY(var(--dy));
+    }
+  }
 }
 
 html,

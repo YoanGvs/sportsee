@@ -1,8 +1,11 @@
-// Logo provisoire en texte, à remplacer par le logo animé de la maquette
+import { LogoIcon } from "./LogoIcon";
+
+// Logo complet : icône animée + nom de la marque (SVG de la maquette)
 export function Logo() {
   return (
-    <span className="text-2xl font-extrabold uppercase tracking-tight text-brand">
-      SportSee
-    </span>
+    <div className="flex items-center gap-[5px]">
+      <LogoIcon />
+      <img src="/sportsee.svg" alt="SportSee" width="133" height="23" />
+    </div>
   );
 }
