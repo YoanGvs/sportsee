@@ -1,87 +1,66 @@
-# Welcome to React Router!
+# SportSee
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Tableau de bord sportif en React (projet 6 OpenClassrooms). L'utilisateur se connecte, puis consulte ses statistiques de course : distance par semaine, fréquence cardiaque, objectif de la semaine et profil.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Stack
 
-## Features
+- React Router v8 (Create React Router, mode SPA)
+- TypeScript
+- Tailwind CSS (mobile first)
+- Recharts pour les graphiques
+- Context API pour l'authentification (token JWT en cookie)
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+## Lancer le projet
 
-## Getting Started
+### 1. Le backend (fourni par OpenClassrooms)
 
-### Installation
+Dépôt : https://github.com/OpenClassrooms-Student-Center/P6JS
 
-Install the dependencies:
+Il demande Node 22 (il plante avec Node 25).
+
+```bash
+cd P6JS
+nvm use 22
+npm install
+npm start
+```
+
+Le backend écoute sur http://localhost:8000.
+
+### 2. Le front
 
 ```bash
 npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+L'application s'ouvre sur http://localhost:5173.
 
-## Building for Production
+### Identifiants de test
 
-Create a production build:
+Les comptes de test (sophiemartin, emmaleroy, marcdubois) et leurs mots de passe se trouvent dans le fichier de données du backend.
 
-```bash
-npm run build
-```
+## Scripts
 
-## Deployment
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production |
+| `npm run typecheck` | Vérification TypeScript |
 
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
+## Organisation du code
 
 ```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
+app/
+  routes/      pages : login, dashboard, profil, 404, layout protégé
+  components/  éléments d'interface et graphiques Recharts
+  services/    appels API (api.ts) et mise en forme des données (normalize.ts)
+  hooks/       useUserData : charge et prépare les données de l'utilisateur
+  context/     AuthContext : token, connexion, déconnexion
+  utils/       calculs de semaines
+  mocks/       données de démo
 ```
 
-## Styling
+## Données de démo (mock)
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+Dans `app/services/api.ts`, passer `USE_MOCK` à `true` pour utiliser les données de `app/mocks/` sans backend. Aucun composant n'a besoin d'être modifié.
